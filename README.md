@@ -18,6 +18,18 @@ all of them), but all the on-screen button hints use Xbox controller icons.
 
 [Trigger warning: LLM assisted with parts of this project](#llm-usage-in-this-project)
 
+> **This is a fork.** DXController is dsgls's mod
+> ([dsgls/DXController](https://github.com/dsgls/DXController)); this
+> fork, kept by [Port Ex Machina](https://github.com/JuggyMcNutty/port-ex-machina)
+> for its launcher DXLauncher, is v1.6.1 with one addition: gamepad
+> navigation for the game's multiplayer screens -- the main menu's
+> Multiplayer, Join Internet and LAN (the server list, Host / Join /
+> Refresh, the address field by the on-screen keyboard, the filters),
+> Host Internet and LAN, and Player Setup (the name field by the
+> on-screen keyboard). Its releases carry `DXController.u` alone, built
+> against v1.6.1's `DeusEx.u`, which is unchanged. The addition is offered
+> upstream; everything else here is dsgls's.
+
 ## Requirements
 
 - *Deus Ex: Game of the Year Edition* — the standard GOG or Steam release.
