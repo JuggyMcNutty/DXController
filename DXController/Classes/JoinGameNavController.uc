@@ -37,7 +37,10 @@ function InitFocus()
     local MenuScreenJoinGame s;
 
     s = MenuScreenJoinGame(screen);
-    if (s == None)
+    // Attach runs as the screen is added to the root, before its
+    // InitWindow has built the buttons and the list: nothing to focus
+    // yet, and bFocusInitDone stays false so the root's Tick retries.
+    if (s == None || s.HostButton == None || s.ServerList == None)
         return;
 
     columnCount = 0;

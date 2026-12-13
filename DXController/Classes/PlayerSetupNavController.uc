@@ -46,15 +46,21 @@ function InitFocus()
 {
     local MenuScreenPlayerSetup s;
 
+    // Attach runs as the screen is added to the root, before its
+    // InitWindow has built the field or the choices: then there is
+    // nothing to focus, and `focused` stays None so the root's Tick
+    // retries InitFocus once the screen is built.
+    s = MenuScreenPlayerSetup(screen);
+    if (s == None || s.PlayerNameEditor == None)
+        return;
+
     // Collect in creation order, then sort into visual order before the
     // first focus lands (Super.InitFocus would focus the first-enabled in
     // creation order — Class, the screen's bottom-left).
     CollectChoices();
     SortChoices();
 
-    s = MenuScreenPlayerSetup(screen);
-    if (s != None)
-        nameEditor = s.PlayerNameEditor;
+    nameEditor = s.PlayerNameEditor;
 
     if (nameEditor != None)
     {
@@ -71,7 +77,6 @@ function InitFocus()
             focused = None;
         SyncChoiceEngineFocus();
     }
-    bFocusInitDone = true;
     class'DXControllerDebug'.static.NavLog("DXC-NAV INIT playersetup name=" $ string(bOnName));
 }
 
